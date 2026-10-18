@@ -20,3 +20,7 @@ scripts that reproduce the PNAS figures.
 
 ## Privacy
 Channel names are anonymised by the authors; files hold trial numbers, responses and reaction times only.
+
+## Units when reading with MNE (added 2026-10-19, version 1.0.3)
+
+The release does not state the unit of the FieldTrip epochs (`eeg.trial`; the structure has only `fsample`, `label`, `time`, `trial`, `trialinfo`, no `hdr` or `cfg`), so channels.tsv and the BrainVision headers keep `n/a` (resolution 1) and the values are the release's float32 numbers, unchanged. MNE and MNE-BIDS read a channel with unit `n/a` as volts with scale 1: `raw.get_data()` returns the stored numbers unchanged, labelled V. The numbers are microvolt-sized (robust SD after a 1 Hz high-pass 16-35 per participant, one recording per participant, 19 Oct 2026), so anything that assumes volts (plot scalings, rejection thresholds, µV conversions) sees them 1e6 times too large. µV is likely but not stated (no amplifier, export or script in the release fixes the scale), so no unit is assigned. No data, header or sidecar file changed. Evidence files: fix1019 `out/pubamp/` (Voyager Jobs ieeg-f19-pa-*, 19 Oct 2026).
